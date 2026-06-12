@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../node_modules/@ethos/shell/configuration.schema.json",
+  "production": false,
+  "authority": "https://test.ethos-sso.altec.com",
+  "clientId": "ethosweb-test",
+  "services": {
+    "server": "https://test.ethos-api.altec.com/osceola-rework",
+    "commonService": "https://test.ethos-api.altec.com/common"
+  }
+}

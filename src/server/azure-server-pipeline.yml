@@ -1,0 +1,23 @@
+trigger:
+  branches:
+    include: 
+    - master
+  paths:
+    include:
+    - src/server
+
+resources:
+  repositories:
+    - repository: templates
+      name: Ethos.BuildTemplates
+      type: git
+      ref: refs/heads/main
+
+extends:
+  template: server-template.yml@templates
+  parameters:
+    serverFolder: 'src\server'
+    csprojPath: '.\src\server\Ethos.OsceolaRework.API\Ethos.OsceolaRework.API.csproj'
+    csprojName: 'Ethos.OsceolaRework.API'
+    projectName: 'OsceolaRework'
+    port: {{SSLPORT}}

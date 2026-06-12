@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../node_modules/@ethos/shell/configuration.schema.json",
+  "production": false,
+  "authority": "https://test.ethos-sso.altec.com",
+  "clientId": "ethosweb-local",
+  "services": {
+    "server": "https://localhost:44383",
+    "commonService": "https://test.ethos-api.altec.com/common"
+  }
+}

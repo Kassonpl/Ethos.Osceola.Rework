@@ -1,0 +1,14 @@
+{
+  "$schema": "../../node_modules/@ethos/shell/site-config.schema.json",
+  "applicationId": "52808be9-1df2-4d8c-ae52-626ec0d6888a",
+  "applicationName": "Osceola Rework",
+  "sidebarDefaultCollapsed": false,
+  "navStyle": "sidebar",
+  "sidebarMenu": [
+    {
+      "text": "Home",
+      "link": "home",
+      "icon": "fa fa-home"
+    }
+  ]
+}

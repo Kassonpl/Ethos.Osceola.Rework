@@ -1,0 +1,163 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "osceola-rework": {
+      "projectType": "application",
+      "schematics": {
+        "@schematics/angular:component": {
+          "style": "scss"
+        }
+      },
+      "root": "",
+      "sourceRoot": "src",
+      "prefix": "app",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser-esbuild",
+          "options": {
+            "outputPath": "dist/osceola-rework",
+            "index": "src/index.html",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "tsconfig.app.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "src/web.config",
+              "src/configurations/site-config.json",
+              {
+                "glob": "*",
+                "input": "node_modules/@ethos/shell/assets",
+                "output": "src/assets"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/configurations/",
+                "output": "./assets"
+              },
+              {
+                "glob": "configuration.json",
+                "input": "src/configurations/local",
+                "output": "assets/configurations"
+              }
+            ],
+            "styles": [
+              "src/styles.scss",
+              "node_modules/@ethos/shell/assets/preloader.scss",
+              "node_modules/bootstrap/dist/css/bootstrap.css",
+              "node_modules/@fortawesome/fontawesome-free/css/all.css",
+              {
+                "inject": true,
+                "input": "node_modules/@progress/kendo-theme-bootstrap/dist/all.css"
+              },
+              "node_modules/@ethos/shell/assets/styles.scss"
+            ],
+            "scripts": [
+              "node_modules/@ethos/shell/assets/preloader.js"
+            ],
+            "main": "src/main.ts"
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all",
+              "assets": [
+                "src/favicon.ico",
+                "src/assets",
+                "src/web.config",
+                "src/configurations/site-config.json",
+                {
+                  "glob": "*",
+                  "input": "node_modules/@ethos/shell/assets",
+                  "output": "src/assets"
+                },
+                {
+                  "glob": "**/*",
+                  "input": "src/configurations/",
+                  "output": "./assets"
+                },
+                {
+                  "glob": "configuration.json",
+                  "input": "src/configurations/local",
+                  "output": "assets/configurations"
+                }
+              ],
+              "aot": true,
+              "buildOptimizer": true,
+              "optimization": true,
+              "sourceMap": false
+            },
+            "development": {
+              "optimization": false,
+              "extractLicenses": false,
+              "sourceMap": true
+            },
+            "local": {
+              "assets": [
+                "src/favicon.ico",
+                "src/assets"
+              ],
+              "aot": true,
+              "buildOptimizer": true,
+              "optimization": true,
+              "sourceMap": false
+            }
+          },
+          "defaultConfiguration": "local"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "osceola-rework:build:production"
+            },
+            "development": {
+              "buildTarget": "osceola-rework:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "osceola-rework:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "polyfills": [
+              "zone.js",
+              "zone.js/testing"
+            ],
+            "tsConfig": "tsconfig.spec.json",
+            "inlineStyleLanguage": "scss",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets"
+            ],
+            "styles": [
+              "src/styles.scss"
+            ],
+            "scripts": []
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "cli": {
+    "analytics": false
+  }
+}

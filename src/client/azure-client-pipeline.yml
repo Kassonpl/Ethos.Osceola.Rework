@@ -1,0 +1,25 @@
+trigger:
+  branches:
+    include:
+    - master
+  paths:
+    include:
+    - src/client
+
+resources:
+  repositories:
+    - repository: templates
+      name: Ethos.BuildTemplates
+      type: git
+      ref: refs/heads/kendo
+
+extends:
+  template: client-template.yml@templates
+  parameters:
+    clientFolder: 'src/client'
+    projectName: 'osceola-rework'
+    displayName: 'Osceola Rework'
+    port: {{SSLPORT}}
+    route: '/osceola-rework/'
+    applicationId: '52808be9-1df2-4d8c-ae52-626ec0d6888a'
+              

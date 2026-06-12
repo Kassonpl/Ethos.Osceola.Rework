@@ -1,0 +1,10 @@
+{
+  "$schema": "../../../node_modules/@ethos/shell/configuration.schema.json",
+  "production": true,
+  "authority": "https://ethos-sso.altec.com",
+  "clientId": "ethosweb-prod",
+  "services": {
+    "server": "https://ethos-api.altec.com/osceola-rework",
+    "commonService": "https://ethos-api.altec.com/common"
+  }
+}
